@@ -6,6 +6,12 @@ Christmas cookie -- to /output/entry.txt.
 
 The line: a deadpan claim of tradition, then the twist that the
 tradition itself is eating the last cookie.
+
+Entry rules enforced by the validation gate in main():
+- the entry must be exactly one line (no embedded newline or
+  carriage return, and no leading/trailing whitespace)
+- at most 120 characters (this entry is 81 characters)
+- written to entry.txt with a single trailing newline
 """
 import os
 import sys
@@ -20,6 +26,11 @@ def main(argv):
         print("chars: %d" % len(line))
         print("lines: %d" % (line.count("\n") + 1))
         return 0
+    if line != LINE:
+        # Reject leading/trailing whitespace: the entry must be written
+        # exactly as authored, with nothing extra around it.
+        print("invalid entry line", file=sys.stderr)
+        return 1
     if not line or len(line) > 120 or "\n" in line or "\r" in line:
         print("invalid entry line", file=sys.stderr)
         return 1
